@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#3B1D4A">
+<title>Treino da Julia</title>
+<style>
+:root{--bg:#FAF6F3;--card:#fff;--ink:#261C2C;--mut:#7A6E80;--line:#ECE3E6;--plum:#3B1D4A;--coral:#E4526A;--coral2:#F28C6F;--ok:#1F9D6B;--r:18px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+body{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+header{background:linear-gradient(160deg,var(--plum) 0%,#7A2E5E 60%,var(--coral) 130%);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 20px 26px;border-radius:0 0 28px 28px}
+header .sup{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+header h1{margin:2px 0 14px;font-size:30px;line-height:1.1;font-weight:800;letter-spacing:-.02em}
+.trilha{height:8px;border-radius:9px;background:rgba(255,255,255,.22);overflow:hidden}
+.trilha i{display:block;height:100%;background:#fff;border-radius:9px;transition:width .5s}
+.trilha-l{display:flex;justify-content:space-between;font-size:12.5px;opacity:.9;margin-top:6px}
+main{max-width:640px;margin:0 auto;padding:16px 14px}
+.seg{display:flex;background:#EFE6EA;border-radius:14px;padding:4px;margin-bottom:14px}
+.seg button{flex:1;padding:10px;border-radius:11px;font-weight:700;color:var(--mut)}
+.seg button.on{background:#fff;color:var(--plum);box-shadow:0 1px 4px rgba(40,20,50,.12)}
+.aviso{background:#FFF3E6;border:1px solid #F6D9B8;border-radius:14px;padding:12px 14px;font-size:14.5px;margin-bottom:14px}
+.aviso.sobe{background:#E9F7F0;border-color:#BFE6D3}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin-bottom:12px;overflow:hidden}
+.card.feito{border-color:#BFE6D3}
+.topo{display:flex;gap:12px;align-items:center;padding:10px;width:100%;text-align:left}
+.mini{width:92px;height:68px;border-radius:12px;overflow:hidden;position:relative;flex:none;background:#ddd}
+.demo img,.mini img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.demo img+img,.mini img+img{animation:vai 2.2s ease-in-out infinite}
+@keyframes vai{0%,22%{opacity:0}45%,78%{opacity:1}100%{opacity:0}}
+.num{font-size:12px;color:var(--mut);font-weight:700;letter-spacing:.06em}
+.nome{font-weight:750;font-size:16.5px;line-height:1.2;margin:1px 0 3px}
+.meta{font-size:13.5px;color:var(--mut)}
+.pts{display:flex;gap:5px;margin-top:6px}
+.pts i{width:16px;height:6px;border-radius:4px;background:#E7DDE2}
+.pts i.ok{background:var(--ok)}
+.seta{margin-left:auto;color:var(--mut);font-size:20px;transition:transform .2s;padding:0 4px}
+.aberto .seta{transform:rotate(90deg)}
+.corpo{display:none;padding:0 12px 14px}
+.aberto .corpo{display:block}
+.demo{position:relative;aspect-ratio:3/2;border-radius:14px;overflow:hidden;background:#ddd}
+.demo iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.demo.vid{background:#000}
+.play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(30,12,40,.82);color:#fff;font-weight:800;font-size:16px;padding:13px 20px;border-radius:40px;display:flex;gap:9px;align-items:center;backdrop-filter:blur(4px);white-space:nowrap}
+.play b{color:var(--coral2)}
+.demo span{position:absolute;left:10px;bottom:10px;background:rgba(20,10,25,.6);color:#fff;font-size:11.5px;padding:3px 8px;border-radius:20px}
+ul.dicas{margin:12px 0 4px;padding-left:20px;font-size:14.5px}
+ul.dicas li{margin:3px 0}
+a.video{display:inline-block;margin:6px 0 12px;font-size:14px;font-weight:700;color:var(--coral);text-decoration:none}
+.ops{margin:4px 0 12px}.opt{font-size:13px;color:var(--mut);margin-bottom:6px}
+.op{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;margin-bottom:6px;font-size:14.5px;font-weight:600;background:#FDFBFA}
+.op i{font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);background:#F1E9ED;border-radius:20px;padding:3px 8px;flex:none}
+.op.on{border-color:var(--coral);background:#FFF1F2}.op.on i{background:var(--coral);color:#fff}
+.cd{margin-top:8px;background:var(--plum);color:#fff;font-weight:700;font-size:14px;border-radius:11px;padding:9px 14px}
+.troc{color:var(--coral);font-weight:700}
+.ou{display:block;color:var(--mut);font-size:12.5px;line-height:1.35;margin-bottom:4px}
+.ult{font-size:13.5px;color:var(--mut);margin-bottom:8px}
+.serie{display:grid;grid-template-columns:28px 1fr 1fr 56px;gap:8px;align-items:center;margin-bottom:8px}
+.serie b{color:var(--mut);font-size:14px;text-align:center}
+.campo{position:relative}
+.campo input{width:100%;height:48px;border:1.5px solid var(--line);border-radius:12px;font:700 18px/1 inherit;text-align:center;color:var(--ink);background:#FDFBFA;padding:0 30px 0 6px;-moz-appearance:textfield}
+.campo input:focus{outline:0;border-color:var(--coral)}
+.campo small{position:absolute;right:9px;top:50%;transform:translateY(-50%);font-size:11.5px;color:var(--mut);pointer-events:none}
+.chk{height:48px;border-radius:12px;background:#F1E9ED;font-size:22px;color:#B9A9B3;font-weight:800}
+.chk.ok{background:var(--ok);color:#fff}
+.tempo{grid-column:2/4;height:48px;border-radius:12px;background:var(--plum);color:#fff;font-weight:700}
+.simples{display:flex;align-items:center;gap:12px;padding:14px}
+.simples .chk{width:56px;flex:none}
+.fim{width:100%;padding:16px;border-radius:16px;background:linear-gradient(90deg,var(--coral),var(--coral2));color:#fff;font-weight:800;font-size:17px;margin-top:6px}
+.fim:disabled{opacity:.45}
+h2{font-size:20px;margin:22px 4px 10px;letter-spacing:-.01em}
+h2:first-child{margin-top:6px}
+.fase{padding:14px}
+.fase .tag{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--coral)}
+.fase.agora{border-color:var(--coral);box-shadow:0 0 0 3px rgba(228,82,106,.12)}
+.fase h3{margin:2px 0 6px;font-size:17px}
+.fase p,.fase li{font-size:14.5px;margin:4px 0}
+.fase ol{padding-left:20px;margin:6px 0}
+.fase h4{margin:12px 0 2px;font-size:14px;color:var(--plum)}
+.grade{display:grid;grid-template-columns:repeat(13,1fr);gap:5px;padding:14px}
+.grade i{aspect-ratio:1;border-radius:6px;background:#EDE3E8}
+.grade i.ok{background:var(--ok)}
+.lin{display:flex;justify-content:space-between;gap:10px;padding:11px 14px;border-top:1px solid var(--line);font-size:14.5px}
+.lin:first-child{border-top:0}
+.lin span:last-child{color:var(--mut);text-align:right;white-space:nowrap}
+.vazio{padding:18px;color:var(--mut);font-size:14.5px;text-align:center}
+nav{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;padding:6px 8px calc(6px + env(safe-area-inset-bottom));z-index:5}
+nav button{flex:1;padding:9px 4px;font-size:13px;font-weight:700;color:var(--mut);border-radius:12px}
+nav button.on{color:var(--plum);background:#F3EAF0}
+#relogio{position:fixed;left:10px;right:10px;bottom:calc(62px + env(safe-area-inset-bottom));background:var(--plum);color:#fff;border-radius:18px;padding:10px 12px;display:none;align-items:center;gap:10px;z-index:6;box-shadow:0 8px 24px rgba(40,15,55,.35)}
+#relogio.on{display:flex}
+#relogio .t{font:800 30px/1 ui-monospace,SFMono-Regular,Menlo,monospace;min-width:86px}
+#relogio .r{font-size:12.5px;opacity:.8;flex:1;line-height:1.25}
+#relogio button{background:rgba(255,255,255,.16);border-radius:11px;padding:10px 12px;font-weight:700;font-size:14px}
+#relogio.zero{background:var(--ok)}
+.rodape{font-size:12px;color:var(--mut);text-align:center;margin:20px 10px}
+@media (prefers-reduced-motion:reduce){.demo img+img,.mini img+img{animation-duration:6s}}
+</style>
+</head>
+<body>
+<header>
+  <div class="sup" id="sup"></div>
+  <h1 id="tit">Treino da Julia</h1>
+  <div class="trilha"><i id="barra"></i></div>
+  <div class="trilha-l"><span id="dia"></span><span id="feitos"></span></div>
+</header>
+<main id="tela"></main>
+<div id="relogio"><div class="t" id="rt">0:00</div><div class="r" id="rr"></div><button id="rmais">+15 s</button><button id="rpula">Pular</button></div>
+<nav>
+  <button data-v="hoje" class="on">Hoje</button>
+  <button data-v="plano">Plano 60 dias</button>
+  <button data-v="evo">Evolução</button>
+</nav>
+<script>
+const EX={
+ goblet:{n:'Agachamento sentando no banco',img:'Goblet_Squat',q:'agachamento goblet no banco iniciante',d:['Segure um halter em pé junto ao peito. Banco atrás de você.','Desça devagar até encostar no banco, sem desabar, e suba empurrando o chão.','Joelhos apontam pra mesma direção dos pés. Peito aberto.']},
+ smith:{n:'Agachamento no Smith',img:'Smith_Machine_Squat',q:'agachamento no smith execução correta',d:['Barra apoiada no trapézio, pés um pouco à frente da barra, largura dos ombros.','Desça até as coxas ficarem paralelas ao chão, em 2 a 3 segundos.','Suba sem travar os joelhos com força no final.']},
+ puxada:{n:'Puxada alta na polia',img:'Wide-Grip_Lat_Pulldown',q:'puxada alta frente execução correta',d:['Barra reta na polia de cima, pegada um pouco mais aberta que os ombros.','Puxe a barra até a parte alta do peito, levando os cotovelos pra baixo.','Volte devagar até esticar os braços. Não jogue o tronco pra trás.']},
+ peito:{n:'Máquina de peito (estação marrom)',img:'Machine_Bench_Press',q:'supino máquina sentado execução',d:['Regule o banco pra os pegadores ficarem na altura do meio do peito.','Empurre até quase esticar os braços e volte devagar.','Ombros pra trás e encostados no encosto o tempo todo.']},
+ extensora:{n:'Cadeira extensora',img:'Leg_Extensions',q:'cadeira extensora execução correta',d:['Joelho alinhado com o eixo da máquina, rolo acima do tornozelo.','Estique as pernas, segure 1 segundo em cima e desça em 3 segundos.','Costas encostadas, sem tirar o quadril do banco.']},
+ remada:{n:'Remada baixa na polia (triângulo)',img:'Seated_Cable_Rows',q:'remada baixa triângulo execução correta',d:['Polia de baixo com o triângulo, sentada, joelhos levemente dobrados.','Puxe até a barriga, juntando as escápulas. Cotovelos rentes ao corpo.','Tronco parado: quem trabalha são as costas, não o balanço.']},
+ ponte:{n:'Ponte de glúteo no colchonete',img:'Butt_Lift_Bridge',q:'elevação pélvica no solo ponte de glúteo',d:['Deitada, pés apoiados perto do quadril.','Suba o quadril apertando o glúteo e segure 2 segundos em cima.','Empurre pelos calcanhares. Não arqueie a lombar.']},
+ ponteanilha:{n:'Ponte de glúteo com anilha no quadril',img:'Barbell_Glute_Bridge',q:'elevação pélvica no solo com peso',d:['Igual à ponte, com uma anilha (ou a barra) apoiada no quadril.','Segure 2 segundos em cima, apertando o glúteo.','Use um colchonete dobrado entre o peso e o quadril.']},
+ thrust:{n:'Elevação pélvica com as costas no banco',img:'Barbell_Hip_Thrust',q:'elevação pélvica hip thrust execução correta',d:['Escápulas apoiadas na borda do banco, barra no quadril com proteção.','Suba até o tronco ficar reto, queixo levemente pra baixo.','Canelas na vertical quando estiver em cima.']},
+ prancha:{n:'Prancha no antebraço',img:'Plank',q:'prancha abdominal execução correta',tempo:1,d:['Cotovelos embaixo dos ombros, corpo em linha reta.','Aperte barriga e glúteo. Não deixe o quadril cair.','Ficou pesado: apoie os joelhos no chão.']},
+ step:{n:'Subida no step',img:'Dumbbell_Step_Ups',q:'step up subida no banco execução',lado:1,d:['Empilhe 1 ou 2 steps. Pé inteiro em cima.','Suba empurrando com a perna de cima e desça devagar.','Faça todas de uma perna, depois a outra. Halteres só depois da adaptação.']},
+ stiff:{n:'Stiff com halteres',img:'Stiff-Legged_Dumbbell_Deadlift',q:'stiff com halteres execução correta',d:['Joelhos levemente dobrados e travados nessa posição.','Empurre o quadril pra trás e desça os halteres rente às pernas, até o meio da canela.','Coluna reta do começo ao fim. Você sente atrás da coxa.']},
+ desenv:{n:'Desenvolvimento com halteres, sentada',img:'Dumbbell_Shoulder_Press',q:'desenvolvimento com halteres sentado execução',d:['Banco regulável quase na vertical, costas apoiadas.','Suba os halteres acima da cabeça sem bater um no outro.','Desça até os cotovelos ficarem na linha dos ombros.']},
+ serrote:{n:'Remada unilateral com halter',img:'One-Arm_Dumbbell_Row',q:'remada unilateral serrote execução correta',lado:1,d:['Joelho e mão do mesmo lado apoiados no banco, costas retas.','Puxe o halter em direção ao quadril, cotovelo rente ao corpo.','Desça até esticar o braço, sem girar o tronco.']},
+ triceps:{n:'Tríceps na polia com a corda',img:'Triceps_Pushdown_-_Rope_Attachment',q:'tríceps corda na polia execução correta',d:['Corda na polia de cima. Cotovelos colados no corpo.','Estique os braços e abra a corda no final.','Só o antebraço se mexe.']},
+ rosca:{n:'Rosca direta na polia baixa',img:'Standing_Biceps_Cable_Curl',q:'rosca direta na polia baixa execução',d:['Barra reta na polia de baixo, de pé.','Suba até a altura do peito sem tirar os cotovelos do lugar.','Desça em 3 segundos.']},
+ deadbug:{n:'Abdominal "dead bug"',img:'Dead_Bug',q:'dead bug abdominal execução',lado:1,d:['Deitada, braços pra cima e joelhos a 90 graus.','Estique um braço e a perna oposta, sem tirar a lombar do chão.','Volte e troque o lado. Devagar.']},
+ coice:{n:'Glúteo na polia (tornozeleira)',img:'One-Legged_Cable_Kickback',q:'glúteo na polia coice execução correta',lado:1,d:['Tornozeleira presa na polia de baixo. Segure na máquina.','Leve a perna pra trás apertando o glúteo, sem arquear a lombar.','Movimento curto e controlado.']},
+ afundo:{n:'Afundo pra trás com halteres',img:'Dumbbell_Rear_Lunge',q:'afundo para trás com halteres execução',lado:1,d:['De pé, dê um passo longo pra trás e desça até o joelho de trás quase tocar o chão.','Volte empurrando com a perna da frente.','Na adaptação, faça sem peso. Depois, com halteres ou dentro do Smith.']},
+ lateral:{n:'Elevação lateral com halteres',img:'Side_Lateral_Raise',q:'elevação lateral halteres execução correta',d:['Halteres leves. Cotovelos levemente dobrados.','Suba até a altura dos ombros e desça devagar.','Sem balançar o tronco.']}
+ ,sumo:{n:'Agachamento sumô com halter',img:'Plie_Dumbbell_Squat',q:'agachamento sumô com halter execução correta',d:['Pés bem afastados, pontas viradas pra fora. Um halter seguro com as duas mãos, entre as pernas.','Desça com o tronco reto até as coxas ficarem paralelas ao chão.','Joelhos abrem na direção dos pés. Pega mais a parte de dentro da coxa.']}
+ ,agachlivre:{n:'Agachamento livre, sem peso',img:'Bodyweight_Squat',q:'agachamento livre peso do corpo iniciante',r:[12,15],d:['Pés na largura dos ombros, braços à frente pra equilibrar.','Sente pra trás e desça até onde conseguir sem tirar o calcanhar do chão.','Opção quando os halteres estão ocupados.']}
+ ,agachhalter:{n:'Agachamento com halteres',img:'Dumbbell_Squat',q:'agachamento com halteres execução correta',d:['Um halter em cada mão, braços ao lado do corpo.','Desça até as coxas ficarem paralelas ao chão, peito aberto.','Opção quando o Smith está ocupado.']}
+ ,puxtri:{n:'Puxada alta com o triângulo',img:'V-Bar_Pulldown',q:'puxada alta triângulo execução correta',d:['Triângulo na polia de cima, palmas viradas uma pra outra.','Puxe até o alto do peito, cotovelos descendo rente ao corpo.','Mais confortável pro ombro que a barra aberta.']}
+ ,puxsup:{n:'Puxada alta com pegada invertida',img:'Underhand_Cable_Pulldowns',q:'puxada alta supinada execução correta',d:['Barra reta, palmas viradas pra você, mãos na largura dos ombros.','Puxe até o alto do peito e volte devagar.','Usa mais o bíceps: costuma ser a mais fácil de sentir.']}
+ ,supinohalter:{n:'Supino com halteres no banco',img:'Dumbbell_Bench_Press',q:'supino reto com halteres execução correta',d:['Deitada no banco reto, um halter em cada mão na linha do peito.','Empurre pra cima até quase esticar os braços e desça devagar.','Pés firmes no chão, ombros pra trás.']}
+ ,flexaobanco:{n:'Flexão com as mãos no banco',img:'Incline_Push-Up',q:'flexão de braço inclinada no banco iniciante',r:[8,12],d:['Mãos na borda do banco ou do step, corpo em linha reta.','Desça o peito até perto do apoio e empurre.','Quanto mais alto o apoio, mais fácil.']}
+ ,extuni:{n:'Extensora uma perna de cada vez',img:'Single-Leg_Leg_Extension',q:'cadeira extensora unilateral execução',lado:1,d:['Igual à extensora, com metade da carga e uma perna por vez.','Segure 1 segundo em cima e desça em 3.','Boa quando uma perna é mais fraca que a outra.']}
+ ,split:{n:'Afundo parado',img:'Split_Squat_with_Dumbbells',q:'afundo parado split squat execução correta',lado:1,r:[10,10],d:['Um pé à frente e outro atrás, parados. Sem halter no começo.','Desça reto até o joelho de trás quase tocar o chão e suba.','O peso fica na perna da frente.']}
+ ,remcurv:{n:'Remada curvada com halteres',img:'Bent_Over_Two-Dumbbell_Row',q:'remada curvada com halteres execução correta',d:['Tronco inclinado pra frente, costas retas, joelhos levemente dobrados.','Puxe os dois halteres em direção ao quadril.','Se a lombar cansar antes das costas, volte pra remada na polia.']}
+ ,remuni:{n:'Remada baixa na polia, um braço',img:'Seated_One-arm_Cable_Pulley_Rows',q:'remada baixa unilateral na polia execução',lado:1,d:['Polia de baixo com uma alça, sentada.','Puxe até o lado da cintura, sem girar o tronco.','Solte devagar até esticar o braço.']}
+ ,pontebola:{n:'Ponte de glúteo com as costas na bola',img:'Physioball_Hip_Bridge',q:'elevação pélvica na bola suíça',r:[12,15],d:['Ombros e parte alta das costas apoiados na bola, pés firmes no chão.','Desça o quadril e suba apertando o glúteo.','A bola deixa instável: comece sem peso.']}
+ ,ponteuni:{n:'Ponte de glúteo com uma perna',img:'Single_Leg_Glute_Bridge',q:'elevação pélvica unilateral no solo',lado:1,r:[10,12],d:['Igual à ponte, com uma perna esticada no ar.','Suba sem deixar o quadril girar.','Só quando a ponte com as duas pernas estiver fácil.']}
+ ,coicechao:{n:'Coice de glúteo em quatro apoios',img:'Glute_Kickback',q:'glúteo quatro apoios coice execução',lado:1,r:[12,15],d:['Mãos e joelhos no colchonete.','Leve um pé em direção ao teto, joelho dobrado, apertando o glúteo.','Lombar parada: quem se mexe é só a perna.']}
+ ,abducao:{n:'Abdução de quadril em pé',img:'Side_Leg_Raises',q:'abdução de quadril na polia em pé execução',lado:1,r:[12,15],d:['De lado pra máquina, segurando nela. Sem peso, ou com a tornozeleira na polia de baixo.','Abra a perna de fora pro lado, sem inclinar o tronco.','Movimento curto. Você sente na lateral do glúteo.']}
+ ,aducao:{n:'Adução de quadril na polia',img:'Cable_Hip_Adduction',q:'adução de quadril na polia baixa execução',lado:1,r:[12,15],d:['Tornozeleira na perna que fica do lado da polia de baixo.','Cruze essa perna pela frente da outra, devagar.','Segure na máquina. Você sente na parte de dentro da coxa.']}
+ ,pranchalat:{n:'Prancha lateral',img:'Side_Bridge',q:'prancha lateral execução correta',tempo:1,lado:1,d:['De lado, apoiada no antebraço, cotovelo embaixo do ombro.','Suba o quadril e mantenha o corpo reto.','Mais fácil com os joelhos dobrados e apoiados.']}
+ ,stiffbarra:{n:'Stiff com barra',img:'Stiff-Legged_Barbell_Deadlift',q:'stiff com barra execução correta',d:['Mesma execução do stiff com halteres, com a barra rente às pernas.','Quadril pra trás, coluna reta.','Comece só com a barra.']}
+ ,flexbola:{n:'Flexão de pernas na bola',img:'Ball_Leg_Curl',q:'flexão de pernas na bola suíça posterior de coxa',r:[10,12],d:['Deitada, calcanhares em cima da bola, quadril fora do chão.','Puxe a bola pra perto dobrando os joelhos e volte devagar.','Não deixe o quadril cair.']}
+ ,flexora:{n:'Cadeira flexora (se a estação tiver)',img:'Seated_Leg_Curl',q:'cadeira flexora execução correta',d:['Rolo atrás do tornozelo, joelho alinhado com o eixo da máquina.','Dobre os joelhos até o fim e volte em 3 segundos.','Costas encostadas no banco.']}
+ ,arnold:{n:'Desenvolvimento Arnold',img:'Arnold_Dumbbell_Press',q:'desenvolvimento arnold execução correta',d:['Comece com os halteres na frente do rosto, palmas pra você.','Suba girando as mãos até as palmas ficarem pra frente.','Use carga menor que no desenvolvimento comum.']}
+ ,desenvsmith:{n:'Desenvolvimento no Smith',img:'Smith_Machine_Overhead_Shoulder_Press',q:'desenvolvimento no smith sentado execução',d:['Banco quase na vertical embaixo da barra.','Desça a barra até a altura do queixo e empurre.','A barra guiada deixa mais estável.']}
+ ,tricbarra:{n:'Tríceps na polia com a barra',img:'Triceps_Pushdown',q:'tríceps pulley barra reta execução correta',d:['Barra reta ou a barra em V na polia de cima.','Cotovelos colados no corpo, empurre até esticar.','Volte até o antebraço passar um pouco da horizontal.']}
+ ,tricfrances:{n:'Tríceps francês com halter',img:'Standing_Dumbbell_Triceps_Extension',q:'tríceps francês com halter execução correta',d:['Um halter seguro com as duas mãos acima da cabeça.','Desça atrás da cabeça dobrando só os cotovelos e suba.','Cotovelos apontando pra frente, sem abrir.']}
+ ,tricbanco:{n:'Tríceps no banco',img:'Bench_Dips',q:'tríceps banco mergulho execução correta',r:[8,12],d:['Mãos na borda do banco, pés no chão com os joelhos dobrados.','Desça o quadril dobrando os cotovelos até 90 graus e suba.','Sentiu o ombro: troque por outra opção.']}
+ ,roscaalt:{n:'Rosca alternada com halteres',img:'Dumbbell_Alternate_Bicep_Curl',q:'rosca alternada com halteres execução correta',d:['De pé, um halter em cada mão.','Suba um de cada vez girando a palma pra cima.','Cotovelo parado ao lado do corpo.']}
+ ,martelo:{n:'Rosca martelo',img:'Hammer_Curls',q:'rosca martelo execução correta',d:['Halteres com as palmas viradas uma pra outra, o tempo todo.','Suba até perto do ombro e desça devagar.','Pega também o antebraço.']}
+ ,roscaw:{n:'Rosca com a barra W',img:'EZ-Bar_Curl',q:'rosca direta barra W execução correta',d:['Barra W, mãos nas partes inclinadas.','Suba sem jogar o tronco pra trás.','Desça em 3 segundos.']}
+ ,abdbanco:{n:'Abdominal no banco de abdominal',img:'Decline_Crunch',q:'abdominal no banco declinado execução',r:[12,15],d:['Pés presos nos apoios do banco preto.','Suba só até tirar as escápulas do banco, soltando o ar.','Mãos ao lado da cabeça, sem puxar o pescoço.']}
+ ,abdbola:{n:'Abdominal na bola',img:'Exercise_Ball_Crunch',q:'abdominal na bola suíça execução',r:[12,15],d:['Lombar apoiada na bola, pés afastados no chão.','Enrole o tronco pra cima e volte devagar.','A bola não deve rolar.']}
+ ,abdsolo:{n:'Abdominal reto no colchonete',img:'Crunches',q:'abdominal reto no solo execução correta',r:[12,15],d:['Deitada, joelhos dobrados, pés no chão.','Tire as escápulas do chão soltando o ar.','Queixo afastado do peito.']}
+ ,afundofrente:{n:'Afundo pra frente com halteres',img:'Dumbbell_Lunges',q:'afundo para frente com halteres execução',lado:1,d:['Dê um passo à frente e desça até os dois joelhos ficarem a 90 graus.','Empurre de volta pra posição inicial.','Exige mais do joelho que o afundo pra trás.']}
+ ,latpolia:{n:'Elevação lateral na polia',img:'Standing_Low-Pulley_Deltoid_Raise',q:'elevação lateral na polia baixa execução',lado:1,d:['De lado pra polia de baixo, alça na mão de fora.','Suba o braço até a altura do ombro e desça devagar.','A polia mantém a tensão o tempo todo.']}
+ ,latsentada:{n:'Elevação lateral sentada',img:'Seated_Side_Lateral_Raise',q:'elevação lateral sentada halteres execução',d:['Sentada na ponta do banco, halteres ao lado do corpo.','Suba até a altura dos ombros.','Sentada não dá pra roubar com o balanço.']}
+};
+const ALT={goblet:['sumo','agachlivre'],smith:['sumo','agachhalter'],puxada:['puxtri','puxsup'],peito:['supinohalter','flexaobanco'],extensora:['extuni','split'],remada:['remcurv','remuni'],ponte:['pontebola','ponteuni','abducao'],ponteanilha:['pontebola','coicechao'],thrust:['ponteanilha','coice'],prancha:['pranchalat'],step:['split','afundo'],stiff:['stiffbarra','flexbola','flexora'],desenv:['arnold','desenvsmith'],serrote:['remcurv','remuni'],triceps:['tricbarra','tricfrances','tricbanco'],rosca:['roscaalt','martelo','roscaw'],deadbug:['abdbanco','abdbola','abdsolo'],coice:['coicechao','abducao','aducao'],afundo:['afundofrente','step'],lateral:['latpolia','latsentada'],sumo:['goblet','agachlivre'],abducao:['coicechao','aducao']};
+
+const VID={"goblet":"QvekY-f9QwQ","smith":"7p_qycgzx4U","puxada":"BOW9my4J_ek","peito":"M4Iagnqx4cg","extensora":"nEKiPWJFdFs","remada":"2YebbYuuBJQ","ponte":"6E-9QGyaDv0","ponteanilha":"FPKxyEm4YCg","thrust":"nwkXOSKGnQQ","prancha":"qNRqGqESAWU","step":"UU4IdhzZA5w","stiff":"cETLf4xXYCQ","desenv":"eufDL9MmF8A","serrote":"m4h4jT9patY","triceps":"X8i1uXhQFec","rosca":"zqklqTcOsbo","deadbug":"4XLEnwUr1d8","coice":"p7tTumbGcyY","afundo":"fFvezpTaT2o","lateral":"5_Z0aYVlQe8","sumo":"mOtY705EJYg","agachlivre":"ajzahtQpPAg","agachhalter":"D8wJfPJG-Uo","puxtri":"uAnrJBnxrZ0","puxsup":"IFDUGxHRIKA","supinohalter":"tDxKGeY-hjQ","flexaobanco":"1cydXqE5Bro","extuni":"Os_byCyi6MI","split":"JOitK0z7a60","remcurv":"RgcWLEEG2Ck","remuni":"n_at3YBkFoI","pontebola":"gii7qJL_98E","ponteuni":"RjNOco3ofJQ","coicechao":"fZRFY-xB49k","abducao":"hQOfjxHnRvg","aducao":"oexco1ihbCg","pranchalat":"2NjO5KrlVEM","stiffbarra":"F8q6ZIizAcY","flexbola":"s__HKxWa3JY","flexora":"Zss6E3VU6X0","arnold":"AZTBK78C5eo","desenvsmith":"VMKCDolI1sw","tricbarra":"9cmeOVHOjck","tricfrances":"_WSadl0-dfU","tricbanco":"8eFABDEBH-Y","roscaalt":"ZK2UmmDl--g","martelo":"YrZ0qzBi-kk","roscaw":"ixqsd_vYXI4","abdbanco":"QzE5szsAe2g","abdbola":"pHMwoD4Ily0","abdsolo":"mfkfUkj24co","afundofrente":"W5iPN1ODo3I","latpolia":"3vbYw9xklBc","latsentada":"YsfdRrrKKcc"};
+const I=(ex,s,a,b,d)=>({ex,s,a,b,d});
+const FASES=[
+ {n:1,rot:'Treino 1',nome:'Adaptação',ini:'2026-12-29',fim:'2027-01-17',sobra:'3 a 4',
+  regra:'Você está voltando: carga leve. Termine cada série sentindo que faria mais 3 ou 4 repetições. O objetivo é acertar o movimento e acostumar o corpo.',
+  cm:15,cardio:'15 min de bike ou esteira leve, no ritmo em que dá pra conversar.',extra:'',
+  A:[I('goblet',2,12,15,60),I('puxada',2,12,15,60),I('peito',2,12,15,60),I('extensora',2,12,15,60),I('remada',2,12,15,60),I('ponte',2,15,15,45),I('prancha',2,20,20,45)],
+  B:[I('step',2,10,10,60),I('stiff',2,12,15,60),I('desenv',2,12,15,60),I('serrote',2,12,15,60),I('ponteanilha',2,15,15,45),I('triceps',2,12,15,45),I('rosca',2,12,15,45),I('deadbug',2,8,8,45)],
+  C:[I('sumo',2,12,15,60),I('extensora',2,12,15,60),I('ponte',2,15,15,45),I('abducao',2,12,15,45),I('afundo',1,8,8,60)]},
+ {n:2,rot:'Treino 2',nome:'Hipertrofia',ini:'2027-01-18',fim:'2027-02-07',sobra:'2 a 3',
+  regra:'Agora é pra ganhar músculo: três séries mais pesadas. Quando fizer o número máximo de repetições em todas as séries, suba a carga no treino seguinte e volte pro mínimo.',
+  cm:20,cardio:'20 min de bike ou esteira, ritmo de conversa.',extra:'Mais 1 dia na semana só de caminhada ou bike, 30 min.',
+  A:[I('smith',3,10,12,75),I('puxada',3,10,12,75),I('peito',3,10,12,75),I('extensora',3,10,12,60),I('remada',3,10,12,75),I('coice',3,12,12,45),I('prancha',3,30,30,45)],
+  B:[I('step',3,10,10,60),I('stiff',3,10,12,75),I('desenv',3,10,12,75),I('serrote',3,10,12,60),I('thrust',3,10,12,75),I('triceps',3,10,12,45),I('rosca',3,10,12,45),I('deadbug',3,8,8,45)],
+  C:[I('sumo',3,10,12,75),I('afundo',3,10,10,75),I('extensora',3,10,12,60),I('thrust',3,10,12,75),I('abducao',3,12,15,45),I('aducao',3,12,15,45)]},
+ {n:3,rot:'Treino 2',nome:'Hipertrofia, mais séries',ini:'2027-02-08',fim:'2027-02-27',sobra:'1 a 2',
+  regra:'Quatro séries nos exercícios grandes. Mesma regra: bateu o máximo em todas as séries, sobe a carga.',
+  cm:20,cardio:'20 min de bike ou esteira, ritmo de conversa.',extra:'Mais 2 dias de cardio: um contínuo de 30 a 40 min e um intervalado na bike (1 min forte, 1 min leve, 8 a 10 vezes).',
+  A:[I('smith',4,8,12,90),I('afundo',3,10,10,75),I('puxada',4,8,12,90),I('peito',4,8,12,90),I('extensora',3,10,15,60),I('remada',4,8,12,90),I('prancha',3,40,40,45)],
+  B:[I('thrust',4,8,12,90),I('stiff',3,10,12,75),I('step',3,10,10,60),I('desenv',3,8,12,75),I('serrote',3,8,12,60),I('lateral',3,12,15,45),I('triceps',3,10,15,45),I('rosca',3,10,15,45),I('deadbug',3,10,10,45)],
+  C:[I('sumo',4,8,12,90),I('afundo',3,10,10,75),I('extensora',3,10,15,60),I('stiff',3,10,12,75),I('abducao',3,12,15,45),I('aducao',3,12,15,45)]}
+];
+const NOMES={A:'corpo inteiro, com foco em quadríceps',B:'corpo inteiro, com foco em posterior e glúteo',C:'pernas e glúteo'};
+const INI='2026-12-29',TOTAL=26;
+const $=s=>document.querySelector(s);
+const iso=d=>{d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const br=s=>s.slice(8)+'/'+s.slice(5,7);
+const hoje=iso();
+let S;try{S=JSON.parse(localStorage.getItem('treino-julia'))}catch(e){}
+S=S||{sessoes:[],atual:null};
+const salva=()=>{try{localStorage.setItem('treino-julia',JSON.stringify(S))}catch(e){}};
+const faseDe=d=>FASES.find(f=>d<=f.fim)||FASES[2];
+const F=faseDe(hoje);
+S.pref=S.pref||{};
+const lista=(f,t)=>{const base=(f||F)[t||S.atual.treino],pr=base.map(x=>x.ex);return base.map(it=>{const op=[it.ex].concat((ALT[it.ex]||[]).filter(o=>!pr.includes(o))),k=op.includes(S.pref[it.ex])?S.pref[it.ex]:it.ex,r=k!==it.ex&&EX[k].r;return{...it,slot:it.ex,ex:k,op,a:r?r[0]:it.a,b:r?r[1]:it.b}})};
+const proximo=()=>{const u=S.sessoes[S.sessoes.length-1];return u?({A:'B',B:'C',C:'A'})[u.treino]||'A':'A'};
+if(!S.atual||S.atual.data!==hoje)S.atual={data:hoje,treino:proximo(),sets:{},aq:false,cardio:false};
+let vista='hoje',aberto=null,tocando=null;
+const feitaHoje=()=>S.sessoes.some(s=>s.data===hoje);
+const ultima=ex=>{for(let i=S.sessoes.length-1;i>=0;i--){const x=S.sessoes[i].itens[ex];if(x&&x.length)return{d:S.sessoes[i].data,sets:x}}return null};
+const alvo=it=>EX[it.ex].tempo?it.a+' s':(it.a===it.b?it.a:it.a+' a '+it.b)+(EX[it.ex].lado?' cada lado':'');
+function sets(it){const k=it.ex;if(!S.atual.sets[k]){const u=ultima(k);S.atual.sets[k]=Array.from({length:it.s},(_,i)=>({kg:u&&u.sets[Math.min(i,u.sets.length-1)].kg||'',reps:'',ok:false}))}
+ const a=S.atual.sets[k];while(a.length<it.s)a.push({kg:a[0]?a[0].kg:'',reps:'',ok:false});return a}
+function sobe(it){const u=ultima(it.ex);if(!u||F.n===1||EX[it.ex].tempo)return false;return u.sets.length>=it.s&&u.sets.every(s=>+s.reps>=it.b)&&u.sets.some(s=>+s.kg>0)}
+const FOTO=(e,n)=>window.IMGS?IMGS[e.img][n]:'img/'+e.img+'-'+n+'.jpg';
+function img(e,cls){return `<div class="${cls}"><img src="${FOTO(e,0)}" alt="" loading="lazy"><img src="${FOTO(e,1)}" alt="" loading="lazy">${cls==='demo'?'<span>demonstração</span>':''}</div>`}
+function cabecalho(){
+ const dia=Math.min(60,Math.max(1,Math.round((new Date(hoje+'T12:00')-new Date(INI+'T12:00'))/864e5)+1));
+ $('#sup').textContent=F.rot+' · '+F.nome+' · até '+br(F.fim);
+ $('#barra').style.width=(dia/60*100)+'%';$('#dia').textContent='Dia '+dia+' de 60';
+ $('#feitos').textContent=S.sessoes.length+' de '+TOTAL+' treinos feitos';
+}
+function telaHoje(){
+ const T=S.atual.treino,L=lista();let h='';
+ h+=`<div class="seg">${['A','B','C'].map(t=>`<button data-t="${t}" class="${T===t?'on':''}">Treino ${t}</button>`).join('')}</div>`;
+ if(feitaHoje())h+=`<div class="aviso sobe"><b>Treino de hoje registrado.</b> Descanse amanhã ou faça só uma caminhada. O próximo é o Treino ${proximo()}.</div>`;
+ else h+=`<div class="aviso"><b>Treino ${T} · ${NOMES[T]}.</b> ${F.regra}</div>`;
+ h+=`<div class="card ${S.atual.aq?'feito':''}"><div class="simples"><button class="chk ${S.atual.aq?'ok':''}" data-f="aq">✓</button><div><div class="nome">Aquecimento</div><div class="meta">8 min de bike reclinada, bem leve</div></div></div></div>`;
+ L.forEach((it,i)=>{const e=EX[it.ex],a=sets(it),ok=a.filter(s=>s.ok).length,ab=aberto===it.ex,u=ultima(it.ex);
+  h+=`<div class="card ${ab?'aberto':''} ${ok===it.s?'feito':''}" id="c-${it.ex}"><button class="topo" data-ab="${it.ex}">${img(e,'mini')}<div><div class="num">${i+1} DE ${L.length}</div><div class="nome">${e.n}</div><div class="meta">${it.ex!==it.slot?'<b class="troc">substituto</b> · ':''}${it.s} × ${alvo(it)} · descanso ${it.d} s</div><div class="pts">${a.map(s=>`<i class="${s.ok?'ok':''}"></i>`).join('')}</div></div><span class="seta">›</span></button>`;
+  if(ab){h+=`<div class="corpo">${tocando===it.ex&&VID[it.ex]?`<div class="demo vid"><iframe src="https://www.youtube-nocookie.com/embed/${VID[it.ex]}?autoplay=1&mute=1&playsinline=1&loop=1&playlist=${VID[it.ex]}&rel=0&modestbranding=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Vídeo do exercício"></iframe></div>`:`<div class="demo"><img src="${FOTO(e,0)}" alt=""><img src="${FOTO(e,1)}" alt="">${VID[it.ex]?`<button class="play" data-pl="${it.ex}"><b>▶</b> Ver o vídeo</button>`:''}</div>`}<ul class="dicas">${e.d.map(x=>`<li>${x}</li>`).join('')}</ul><a class="video" target="_blank" rel="noopener" href="${VID[it.ex]?'https://www.youtube.com/watch?v='+VID[it.ex]:'https://www.youtube.com/results?search_query='+encodeURIComponent(e.q)}">Abrir no YouTube ↗</a>`;
+   if(it.op.length>1)h+=`<div class="ops"><div class="opt">Máquina ocupada ou não gostou? Troque:</div>${it.op.map((o,x)=>`<button class="op ${o===it.ex?'on':''}" data-tr="${it.slot}|${o}"><i>${x?'Substituto':'Principal'}</i>${EX[o].n}</button>`).join('')}</div>`;
+   if(sobe(it))h+=`<div class="aviso sobe">Na última vez você bateu ${it.b} em todas as séries. <b>Suba a carga hoje</b> e mire ${it.a}.</div>`;
+   else if(u)h+=`<div class="ult">Última vez (${br(u.d)}): ${u.sets.map(s=>(s.kg?s.kg+' kg × ':'')+(s.reps||'–')).join(' · ')}</div>`;
+   a.forEach((s,j)=>{h+=`<div class="serie"><b>${j+1}</b>`;
+    if(e.tempo&&!s.ok)h+=`<button class="tempo" data-tm="${it.ex}|${j}|${it.a}|${it.d}">▶ Começar ${it.a} s</button>`;
+    else h+=`<div class="campo"><input inputmode="decimal" value="${s.kg}" placeholder="–" data-in="${it.ex}|${j}|kg"><small>kg</small></div><div class="campo"><input inputmode="numeric" value="${s.reps}" placeholder="${e.tempo?it.a:it.b}" data-in="${it.ex}|${j}|reps"><small>${e.tempo?'s':'reps'}</small></div>`;
+    h+=`<button class="chk ${s.ok?'ok':''}" data-ok="${it.ex}|${j}|${it.d}|${e.tempo?it.a:it.b}">✓</button></div>`});
+   h+=`</div>`}
+  h+=`</div>`});
+ h+=`<div class="card ${S.atual.cardio?'feito':''}"><div class="simples"><button class="chk ${S.atual.cardio?'ok':''}" data-f="cardio">✓</button><div><div class="nome">Cardio no fim</div><div class="meta">${F.cardio}</div>${S.atual.cardio?'':`<button class="cd" data-cd="${F.cm}">▶ Começar ${F.cm} min</button>`}</div></div></div>`;
+ const tot=L.reduce((n,it)=>n+it.s,0),fe=L.reduce((n,it)=>n+sets(it).filter(s=>s.ok).length,0);
+ h+=`<button class="fim" id="fim" ${fe?'':'disabled'}>${feitaHoje()?'Atualizar treino de hoje':'Concluir treino'} · ${fe} de ${tot} séries</button>`;
+ h+=`<div class="rodape">Dor no músculo no dia seguinte é normal. Dor na articulação durante o movimento: baixe a carga ou pule o exercício.</div>`;
+ return h}
+function telaPlano(){let h='<h2>Os 60 dias</h2>';
+ FASES.forEach(f=>{h+=`<div class="card fase ${f===F?'agora':''}"><span class="tag">${f.rot}${f===F?' · você está aqui':''}</span><h3>${f.nome} · ${br(f.ini)} a ${br(f.fim)}</h3><p>${f.regra}</p><p><b>Esforço:</b> pare com ${f.sobra} repetições sobrando.</p><p><b>Cardio:</b> ${f.cardio} ${f.extra}</p>`;
+  ['A','B','C'].forEach(t=>{h+=`<h4>Treino ${t} · ${NOMES[t]}</h4><ol>${f[t].map(it=>`<li>${EX[it.ex].n} · ${it.s} × ${alvo(it)}${ALT[it.ex]?`<small class="ou">ou ${ALT[it.ex].map(o=>EX[o].n.toLowerCase()).join(' · ')}</small>`:''}</li>`).join('')}</ol>`});h+='</div>'});
+ h+=`<div class="card fase"><h3>Como usar na semana</h3><p>Três treinos por semana, em dias alternados (segunda, quarta e sexta, por exemplo), na ordem A, B, C. A página já abre no treino da vez. Todo treino termina com cardio.</p><p>Perdeu um dia: faça no dia seguinte e siga. Não precisa compensar com treino dobrado.</p></div>`;
+ return h}
+function telaEvo(){let h='<h2>Treinos feitos</h2><div class="card"><div class="grade">';
+ for(let i=0;i<TOTAL;i++)h+=`<i class="${i<S.sessoes.length?'ok':''}"></i>`;h+='</div></div>';
+ if(!S.sessoes.length)return h+'<div class="card vazio">Conclua o primeiro treino e as cargas aparecem aqui.</div>';
+ h+='<h2>Cargas</h2><div class="card">';let n=0;
+ Object.keys(EX).forEach(k=>{const reg=S.sessoes.map(s=>s.itens[k]).filter(x=>x&&x.some(y=>+y.kg>0));if(!reg.length)return;n++;
+  const mx=a=>Math.max(...a.map(y=>+y.kg||0)),p=mx(reg[0]),u=mx(reg[reg.length-1]);
+  h+=`<div class="lin"><span>${EX[k].n}</span><span>${p===u?u+' kg':p+' → <b>'+u+' kg</b>'}</span></div>`});
+ if(!n)h+='<div class="vazio">Anote os quilos nas séries pra acompanhar a evolução.</div>';
+ h+='</div><h2>Histórico</h2><div class="card">';
+ S.sessoes.slice().reverse().forEach(s=>{const q=Object.values(s.itens).reduce((a,x)=>a+x.length,0);h+=`<div class="lin"><span>${br(s.data)} · Treino ${s.treino}</span><span>${q} séries</span></div>`});
+ return h+'</div>'}
+function desenha(){cabecalho();$('#tela').innerHTML=vista==='hoje'?telaHoje():vista==='plano'?telaPlano():telaEvo();
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===vista))}
+/* relógio de descanso */
+let fimT=0,rot='',tick=null,aoFim=null;
+function relogio(seg,rotulo,cb){fimT=Date.now()+seg*1000;rot=rotulo;aoFim=cb||null;$('#relogio').className='on';clearInterval(tick);tick=setInterval(passo,250);passo()}
+function passo(){const r=Math.ceil((fimT-Date.now())/1000);$('#rr').textContent=rot;
+ if(r<=0){$('#rt').textContent='0:00';clearInterval(tick);bip();const cb=aoFim;aoFim=null;if(cb){cb();return}$('#relogio').className='on zero';$('#rr').textContent='Pode ir pra próxima série';setTimeout(()=>{if(Date.now()>fimT)$('#relogio').className=''},6000);return}
+ $('#rt').textContent=Math.floor(r/60)+':'+String(r%60).padStart(2,'0')}
+let ac;function bip(){try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}
+ try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.2,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.5);o.start();o.stop(ac.currentTime+.5)}catch(e){}}
+$('#rmais').onclick=()=>{fimT=Math.max(fimT,Date.now())+15000;$('#relogio').className='on';clearInterval(tick);tick=setInterval(passo,250);passo()};
+$('#rpula').onclick=()=>{clearInterval(tick);aoFim=null;$('#relogio').className=''};
+function marca(ex,j,desc,padrao){const s=S.atual.sets[ex][j];s.ok=!s.ok;if(s.ok&&!s.reps)s.reps=String(padrao);salva();
+ const todas=S.atual.sets[ex].every(x=>x.ok);
+ if(s.ok){if(todas){const L=lista(),i=L.findIndex(x=>x.ex===ex),prox=L.slice(i+1).find(x=>!sets(x).every(y=>y.ok));aberto=prox?prox.ex:null;relogio(+desc,prox?'Descanso · próximo: '+EX[prox.ex].n:'Descanso · falta o cardio')}
+  else relogio(+desc,'Descanso · depois, série '+(S.atual.sets[ex].filter(x=>x.ok).length+1))}
+ desenha();if(s.ok&&todas&&aberto){const c=document.getElementById('c-'+aberto);c&&c.scrollIntoView({behavior:'smooth',block:'start'})}}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.v){vista=d.v;desenha();scrollTo(0,0)}
+ else if(d.t){S.atual.treino=d.t;aberto=null;salva();desenha()}
+ else if(d.tr){const[sl,o]=d.tr.split('|');S.pref[sl]=o;aberto=o;salva();desenha()}
+ else if(d.pl){if(!/^http/.test(location.protocol)){window.open('https://www.youtube.com/watch?v='+VID[d.pl],'_blank');return}tocando=d.pl;desenha()}
+ else if(d.ab){aberto=aberto===d.ab?null:d.ab;tocando=null;desenha()}
+ else if(d.f){S.atual[d.f]=!S.atual[d.f];salva();desenha()}
+ else if(d.ok){const[ex,j,desc,p]=d.ok.split('|');marca(ex,+j,desc,p)}
+ else if(d.cd){relogio(+d.cd*60,'Cardio · ritmo de conversa',()=>{S.atual.cardio=true;salva();$('#relogio').className='';desenha()})}
+ else if(d.tm){const[ex,j,seg,desc]=d.tm.split('|');bip();relogio(+seg,'Segura firme: '+EX[ex].n,()=>{S.atual.sets[ex][+j].reps=seg;marca(ex,+j,desc,seg)})}
+ else if(b.id==='fim'){const itens={};lista().forEach(it=>{const a=sets(it).filter(s=>s.ok).map(s=>({kg:s.kg,reps:s.reps}));if(a.length)itens[it.ex]=a});
+  S.sessoes=S.sessoes.filter(s=>s.data!==hoje);S.sessoes.push({data:hoje,treino:S.atual.treino,fase:F.n,itens});S.sessoes.sort((a,b)=>a.data<b.data?-1:1);salva();vista='evo';desenha();scrollTo(0,0)}});
+document.addEventListener('input',e=>{const k=e.target.dataset.in;if(!k)return;const[ex,j,c]=k.split('|');let v=e.target.value.replace(',','.').replace(/[^0-9.]/g,'');S.atual.sets[ex][+j][c]=v;
+ if(c==='kg')S.atual.sets[ex].forEach((s,i)=>{if(i>+j&&!s.ok&&!s._m){s.kg=v;const o=document.querySelector(`[data-in="${ex}|${i}|kg"]`);if(o)o.value=v}});salva()});
+const p0=lista().find(it=>!sets(it).every(s=>s.ok));aberto=p0&&!feitaHoje()?p0.ex:null;
+desenha();
+</script>
+</body>
+</html>
