@@ -54,6 +54,8 @@ a.video{display:inline-block;margin:6px 0 12px;font-size:14px;font-weight:700;co
 .op i{font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);background:#F1E9ED;border-radius:20px;padding:3px 8px;flex:none}
 .op.on{border-color:var(--coral);background:#FFF1F2}.op.on i{background:var(--coral);color:#fff}
 .cd{margin-top:8px;background:var(--plum);color:#fff;font-weight:700;font-size:14px;border-radius:11px;padding:9px 14px}
+.onde{font-size:13px;color:var(--mut);margin:0 4px 6px}
+.seg.loc button{font-size:13.5px;padding:9px 4px;line-height:1.15}
 .troc{color:var(--coral);font-weight:700}
 .ou{display:block;color:var(--mut);font-size:12.5px;line-height:1.35;margin-bottom:4px}
 .ult{font-size:13.5px;color:var(--mut);margin-bottom:8px}
@@ -169,10 +171,26 @@ const EX={
  ,afundofrente:{n:'Afundo pra frente com halteres',img:'Dumbbell_Lunges',q:'afundo para frente com halteres execução',lado:1,d:['Dê um passo à frente e desça até os dois joelhos ficarem a 90 graus.','Empurre de volta pra posição inicial.','Exige mais do joelho que o afundo pra trás.']}
  ,latpolia:{n:'Elevação lateral na polia',img:'Standing_Low-Pulley_Deltoid_Raise',q:'elevação lateral na polia baixa execução',lado:1,d:['De lado pra polia de baixo, alça na mão de fora.','Suba o braço até a altura do ombro e desça devagar.','A polia mantém a tensão o tempo todo.']}
  ,latsentada:{n:'Elevação lateral sentada',img:'Seated_Side_Lateral_Raise',q:'elevação lateral sentada halteres execução',d:['Sentada na ponta do banco, halteres ao lado do corpo.','Suba até a altura dos ombros.','Sentada não dá pra roubar com o balanço.']}
+ ,legpress:{n:'Leg press 45°',img:'Leg_Press',q:'leg press 45 execução correta',d:['Costas e quadril colados no banco, pés na largura dos ombros no meio da plataforma.','Desça até os joelhos chegarem perto de 90 graus, sem tirar o quadril do banco.','Empurre sem travar os joelhos no final.']}
+ ,mesaflexora:{n:'Mesa flexora',img:'Lying_Leg_Curls',q:'mesa flexora execução correta',d:['Deitada de barriga pra baixo, rolo logo acima do calcanhar.','Dobre os joelhos até o rolo chegar perto do glúteo e desça em 3 segundos.','Quadril colado no banco o tempo todo.']}
+ ,abdutora:{n:'Cadeira abdutora',img:'Thigh_Abductor',q:'cadeira abdutora execução correta',r:[12,15],d:['Costas no encosto, almofadas por fora dos joelhos.','Abra as pernas até onde conseguir e volte devagar, sem deixar os pesos baterem.','Você sente na lateral do glúteo.']}
+ ,adutora:{n:'Cadeira adutora',img:'Thigh_Adductor',q:'cadeira adutora execução correta',r:[12,15],d:['Costas no encosto, almofadas por dentro dos joelhos.','Feche as pernas, segure 1 segundo e abra devagar.','Regule a abertura inicial pra não forçar a virilha.']}
+ ,voador:{n:'Voador de peito na estação',nl:{g:'Voador (peck deck)'},img:'Butterfly',q:'voador peck deck execução correta',d:['Costas no encosto, antebraços ou mãos nas almofadas, cotovelos na altura do peito.','Feche os braços à frente do peito, segure 1 segundo e abra devagar.','Não deixe os ombros irem pra frente.']}
+ ,remmaq:{n:'Remada sentada na máquina',img:'Leverage_Iso_Row',q:'remada sentada na máquina execução correta',d:['Peito apoiado na almofada, regule o banco pra os pegadores ficarem na altura do peito.','Puxe levando os cotovelos pra trás e juntando as escápulas.','Volte até esticar os braços, sem soltar o peso.']}
+ ,desenvmaq:{n:'Desenvolvimento de ombros na máquina',img:'Machine_Shoulder_Military_Press',q:'desenvolvimento de ombros na máquina execução correta',d:['Regule o banco pra os pegadores ficarem na altura dos ombros.','Empurre pra cima até quase esticar os braços e desça devagar.','Costas no encosto, sem arquear a lombar.']}
+ ,remtrx:{n:'Remada na fita de suspensão (TRX)',img:'Suspended_Row',q:'remada no TRX execução correta',r:[8,12],d:['Segure as alças da fita amarela e incline o corpo pra trás, reto como uma prancha.','Puxe o peito em direção às mãos, cotovelos rentes ao corpo.','Quanto mais os pés ficam à frente, mais difícil.']}
+ ,aducaoelast:{n:'Adução de quadril com elástico',img:'Band_Hip_Adductions',q:'adução de quadril com elástico em pé',lado:1,r:[12,15],d:['Prenda o elástico num degrau baixo do espaldar e passe o pé por dentro da alça.','De lado pro espaldar, cruze a perna presa pela frente da outra, devagar.','Segure no espaldar pra não perder o equilíbrio.']}
 };
 const ALT={goblet:['sumo','agachlivre'],smith:['sumo','agachhalter'],puxada:['puxtri','puxsup'],peito:['supinohalter','flexaobanco'],extensora:['extuni','split'],remada:['remcurv','remuni'],ponte:['pontebola','ponteuni','abducao'],ponteanilha:['pontebola','coicechao'],thrust:['ponteanilha','coice'],prancha:['pranchalat'],step:['split','afundo'],stiff:['stiffbarra','flexbola','flexora'],desenv:['arnold','desenvsmith'],serrote:['remcurv','remuni'],triceps:['tricbarra','tricfrances','tricbanco'],rosca:['roscaalt','martelo','roscaw'],deadbug:['abdbanco','abdbola','abdsolo'],coice:['coicechao','abducao','aducao'],afundo:['afundofrente','step'],lateral:['latpolia','latsentada'],sumo:['goblet','agachlivre'],abducao:['coicechao','aducao']};
+const MAIS={goblet:['legpress'],smith:['legpress'],sumo:['legpress'],peito:['voador'],remada:['remmaq','remtrx'],serrote:['remmaq','remtrx'],stiff:['mesaflexora'],abducao:['abdutora'],aducao:['adutora','aducaoelast'],coice:['abdutora'],desenv:['desenvmaq']};for(const k in MAIS)ALT[k]=(ALT[k]||[]).concat(MAIS[k]);
+const LOCAIS={c:'Prédio do Caio',j:'Meu prédio',g:'Academia grande'};
+const FORA={c:['legpress','mesaflexora','abdutora','adutora','voador','remmaq','desenvmaq','remtrx','aducaoelast'],j:['smith','desenvsmith','flexora','roscaw','aducao','coice','peito','legpress','mesaflexora','abdutora','adutora','remmaq','desenvmaq'],g:['remtrx','aducaoelast']};
+const LOCP={j:{smith:'agachhalter',peito:'voador',coice:'coicechao',aducao:'aducaoelast'},g:{goblet:'legpress',abducao:'abdutora',aducao:'adutora'}};
+const AQ={c:'8 min de bike reclinada, bem leve',j:'8 min de bike ou esteira, bem leve',g:'8 min de bike, esteira ou elíptico, bem leve'};
+Object.assign(EX.peito,{nl:{g:'Supino sentado na máquina'}});Object.assign(EX.abducao,{nl:{j:'Abdução em pé com faixa elástica'}});Object.assign(EX.flexora,{nl:{g:'Cadeira flexora'}});
+const N=k=>(EX[k].nl&&EX[k].nl[S.local])||EX[k].n;
 
-const VID={"goblet":"QvekY-f9QwQ","smith":"7p_qycgzx4U","puxada":"BOW9my4J_ek","peito":"M4Iagnqx4cg","extensora":"nEKiPWJFdFs","remada":"2YebbYuuBJQ","ponte":"6E-9QGyaDv0","ponteanilha":"FPKxyEm4YCg","thrust":"nwkXOSKGnQQ","prancha":"qNRqGqESAWU","step":"UU4IdhzZA5w","stiff":"cETLf4xXYCQ","desenv":"eufDL9MmF8A","serrote":"m4h4jT9patY","triceps":"X8i1uXhQFec","rosca":"zqklqTcOsbo","deadbug":"4XLEnwUr1d8","coice":"p7tTumbGcyY","afundo":"fFvezpTaT2o","lateral":"5_Z0aYVlQe8","sumo":"mOtY705EJYg","agachlivre":"ajzahtQpPAg","agachhalter":"D8wJfPJG-Uo","puxtri":"uAnrJBnxrZ0","puxsup":"IFDUGxHRIKA","supinohalter":"tDxKGeY-hjQ","flexaobanco":"1cydXqE5Bro","extuni":"Os_byCyi6MI","split":"JOitK0z7a60","remcurv":"RgcWLEEG2Ck","remuni":"n_at3YBkFoI","pontebola":"gii7qJL_98E","ponteuni":"RjNOco3ofJQ","coicechao":"fZRFY-xB49k","abducao":"hQOfjxHnRvg","aducao":"oexco1ihbCg","pranchalat":"2NjO5KrlVEM","stiffbarra":"F8q6ZIizAcY","flexbola":"s__HKxWa3JY","flexora":"Zss6E3VU6X0","arnold":"AZTBK78C5eo","desenvsmith":"VMKCDolI1sw","tricbarra":"9cmeOVHOjck","tricfrances":"_WSadl0-dfU","tricbanco":"8eFABDEBH-Y","roscaalt":"ZK2UmmDl--g","martelo":"YrZ0qzBi-kk","roscaw":"ixqsd_vYXI4","abdbanco":"QzE5szsAe2g","abdbola":"pHMwoD4Ily0","abdsolo":"mfkfUkj24co","afundofrente":"W5iPN1ODo3I","latpolia":"3vbYw9xklBc","latsentada":"YsfdRrrKKcc"};
+const VID={"goblet":"QvekY-f9QwQ","smith":"7p_qycgzx4U","puxada":"BOW9my4J_ek","peito":"M4Iagnqx4cg","extensora":"nEKiPWJFdFs","remada":"2YebbYuuBJQ","ponte":"6E-9QGyaDv0","ponteanilha":"FPKxyEm4YCg","thrust":"nwkXOSKGnQQ","prancha":"qNRqGqESAWU","step":"UU4IdhzZA5w","stiff":"cETLf4xXYCQ","desenv":"eufDL9MmF8A","serrote":"m4h4jT9patY","triceps":"X8i1uXhQFec","rosca":"zqklqTcOsbo","deadbug":"4XLEnwUr1d8","coice":"p7tTumbGcyY","afundo":"fFvezpTaT2o","lateral":"5_Z0aYVlQe8","sumo":"mOtY705EJYg","agachlivre":"ajzahtQpPAg","agachhalter":"D8wJfPJG-Uo","puxtri":"uAnrJBnxrZ0","puxsup":"IFDUGxHRIKA","supinohalter":"tDxKGeY-hjQ","flexaobanco":"1cydXqE5Bro","extuni":"Os_byCyi6MI","split":"JOitK0z7a60","remcurv":"RgcWLEEG2Ck","remuni":"n_at3YBkFoI","pontebola":"gii7qJL_98E","ponteuni":"RjNOco3ofJQ","coicechao":"fZRFY-xB49k","abducao":"hQOfjxHnRvg","aducao":"oexco1ihbCg","pranchalat":"2NjO5KrlVEM","stiffbarra":"F8q6ZIizAcY","flexbola":"s__HKxWa3JY","flexora":"Zss6E3VU6X0","arnold":"AZTBK78C5eo","desenvsmith":"VMKCDolI1sw","tricbarra":"9cmeOVHOjck","tricfrances":"_WSadl0-dfU","tricbanco":"8eFABDEBH-Y","roscaalt":"ZK2UmmDl--g","martelo":"YrZ0qzBi-kk","roscaw":"ixqsd_vYXI4","abdbanco":"QzE5szsAe2g","abdbola":"pHMwoD4Ily0","abdsolo":"mfkfUkj24co","afundofrente":"W5iPN1ODo3I","latpolia":"3vbYw9xklBc","latsentada":"YsfdRrrKKcc","legpress":"waAxlYvtCcI","mesaflexora":"8Nat6GRiEoc","abdutora":"e2gmqTG1OgQ","adutora":"goQVyEGMYMM","voador":"cZ75YmWYTgQ","remmaq":"VmGs8dwQ9Zg","desenvmaq":"Xd5bgkvYdfk","remtrx":"4OziGuUHG-4","aducaoelast":"S_BPm1o3Vew"};
 const I=(ex,s,a,b,d)=>({ex,s,a,b,d});
 const FASES=[
  {n:1,rot:'Treino 1',nome:'Adaptação',ini:'2026-12-29',fim:'2027-01-17',sobra:'3 a 4',
@@ -206,12 +224,14 @@ const salva=()=>{try{localStorage.setItem('treino-julia',JSON.stringify(S))}catc
 const faseDe=d=>FASES.find(f=>d<=f.fim)||FASES[2];
 const F=faseDe(hoje);
 S.pref=S.pref||{};
-const lista=(f,t)=>{const base=(f||F)[t||S.atual.treino],pr=base.map(x=>x.ex);return base.map(it=>{const op=[it.ex].concat((ALT[it.ex]||[]).filter(o=>!pr.includes(o))),k=op.includes(S.pref[it.ex])?S.pref[it.ex]:it.ex,r=k!==it.ex&&EX[k].r;return{...it,slot:it.ex,ex:k,op,a:r?r[0]:it.a,b:r?r[1]:it.b}})};
+if(!LOCAIS[S.local])S.local='c';
+const disp=k=>!FORA[S.local].includes(k);
+const lista=(f,t)=>{const base=(f||F)[t||S.atual.treino],L=S.local,prim=base.map(x=>{const p=(LOCP[L]||{})[x.ex]||x.ex;return disp(p)?p:[x.ex].concat(ALT[x.ex]||[]).find(disp)||x.ex});return base.map((it,i)=>{const op=[prim[i],it.ex].concat(ALT[it.ex]||[]).filter((o,j,a)=>a.indexOf(o)===j&&disp(o)&&(o===prim[i]||(!prim.includes(o)&&!base.some((x,z)=>z!==i&&x.ex===o)))),pk=L+':'+it.ex,k=op.includes(S.pref[pk])?S.pref[pk]:prim[i],r=k!==it.ex&&EX[k].r;return{...it,slot:it.ex,ex:k,op,a:r?r[0]:it.a,b:r?r[1]:it.b}})};
 const proximo=()=>{const u=S.sessoes[S.sessoes.length-1];return u?({A:'B',B:'C',C:'A'})[u.treino]||'A':'A'};
 if(!S.atual||S.atual.data!==hoje)S.atual={data:hoje,treino:proximo(),sets:{},aq:false,cardio:false};
 let vista='hoje',aberto=null,tocando=null;
 const feitaHoje=()=>S.sessoes.some(s=>s.data===hoje);
-const ultima=ex=>{for(let i=S.sessoes.length-1;i>=0;i--){const x=S.sessoes[i].itens[ex];if(x&&x.length)return{d:S.sessoes[i].data,sets:x}}return null};
+const ultima=ex=>{for(let i=S.sessoes.length-1;i>=0;i--){if((S.sessoes[i].local||'c')!==S.local)continue;const x=S.sessoes[i].itens[ex];if(x&&x.length)return{d:S.sessoes[i].data,sets:x}}return null};
 const alvo=it=>EX[it.ex].tempo?it.a+' s':(it.a===it.b?it.a:it.a+' a '+it.b)+(EX[it.ex].lado?' cada lado':'');
 function sets(it){const k=it.ex;if(!S.atual.sets[k]){const u=ultima(k);S.atual.sets[k]=Array.from({length:it.s},(_,i)=>({kg:u&&u.sets[Math.min(i,u.sets.length-1)].kg||'',reps:'',ok:false}))}
  const a=S.atual.sets[k];while(a.length<it.s)a.push({kg:a[0]?a[0].kg:'',reps:'',ok:false});return a}
@@ -225,15 +245,15 @@ function cabecalho(){
  $('#feitos').textContent=S.sessoes.length+' de '+TOTAL+' treinos feitos';
 }
 function telaHoje(){
- const T=S.atual.treino,L=lista();let h='';
+ const T=S.atual.treino,L=lista();let h=`<div class="onde">Onde você está treinando hoje?</div><div class="seg loc">${Object.keys(LOCAIS).map(l=>`<button data-lc="${l}" class="${S.local===l?'on':''}">${LOCAIS[l]}</button>`).join('')}</div>`;
  h+=`<div class="seg">${['A','B','C'].map(t=>`<button data-t="${t}" class="${T===t?'on':''}">Treino ${t}</button>`).join('')}</div>`;
  if(feitaHoje())h+=`<div class="aviso sobe"><b>Treino de hoje registrado.</b> Descanse amanhã ou faça só uma caminhada. O próximo é o Treino ${proximo()}.</div>`;
  else h+=`<div class="aviso"><b>Treino ${T} · ${NOMES[T]}.</b> ${F.regra}</div>`;
- h+=`<div class="card ${S.atual.aq?'feito':''}"><div class="simples"><button class="chk ${S.atual.aq?'ok':''}" data-f="aq">✓</button><div><div class="nome">Aquecimento</div><div class="meta">8 min de bike reclinada, bem leve</div></div></div></div>`;
+ h+=`<div class="card ${S.atual.aq?'feito':''}"><div class="simples"><button class="chk ${S.atual.aq?'ok':''}" data-f="aq">✓</button><div><div class="nome">Aquecimento</div><div class="meta">${AQ[S.local]}</div></div></div></div>`;
  L.forEach((it,i)=>{const e=EX[it.ex],a=sets(it),ok=a.filter(s=>s.ok).length,ab=aberto===it.ex,u=ultima(it.ex);
-  h+=`<div class="card ${ab?'aberto':''} ${ok===it.s?'feito':''}" id="c-${it.ex}"><button class="topo" data-ab="${it.ex}">${img(e,'mini')}<div><div class="num">${i+1} DE ${L.length}</div><div class="nome">${e.n}</div><div class="meta">${it.ex!==it.slot?'<b class="troc">substituto</b> · ':''}${it.s} × ${alvo(it)} · descanso ${it.d} s</div><div class="pts">${a.map(s=>`<i class="${s.ok?'ok':''}"></i>`).join('')}</div></div><span class="seta">›</span></button>`;
+  h+=`<div class="card ${ab?'aberto':''} ${ok===it.s?'feito':''}" id="c-${it.ex}"><button class="topo" data-ab="${it.ex}">${img(e,'mini')}<div><div class="num">${i+1} DE ${L.length}</div><div class="nome">${N(it.ex)}</div><div class="meta">${it.ex!==it.op[0]?'<b class="troc">substituto</b> · ':''}${it.s} × ${alvo(it)} · descanso ${it.d} s</div><div class="pts">${a.map(s=>`<i class="${s.ok?'ok':''}"></i>`).join('')}</div></div><span class="seta">›</span></button>`;
   if(ab){h+=`<div class="corpo">${tocando===it.ex&&VID[it.ex]?`<div class="demo vid"><iframe src="https://www.youtube-nocookie.com/embed/${VID[it.ex]}?autoplay=1&mute=1&playsinline=1&loop=1&playlist=${VID[it.ex]}&rel=0&modestbranding=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Vídeo do exercício"></iframe></div>`:`<div class="demo"><img src="${FOTO(e,0)}" alt=""><img src="${FOTO(e,1)}" alt="">${VID[it.ex]?`<button class="play" data-pl="${it.ex}"><b>▶</b> Ver o vídeo</button>`:''}</div>`}<ul class="dicas">${e.d.map(x=>`<li>${x}</li>`).join('')}</ul><a class="video" target="_blank" rel="noopener" href="${VID[it.ex]?'https://www.youtube.com/watch?v='+VID[it.ex]:'https://www.youtube.com/results?search_query='+encodeURIComponent(e.q)}">Abrir no YouTube ↗</a>`;
-   if(it.op.length>1)h+=`<div class="ops"><div class="opt">Máquina ocupada ou não gostou? Troque:</div>${it.op.map((o,x)=>`<button class="op ${o===it.ex?'on':''}" data-tr="${it.slot}|${o}"><i>${x?'Substituto':'Principal'}</i>${EX[o].n}</button>`).join('')}</div>`;
+   if(it.op.length>1)h+=`<div class="ops"><div class="opt">Máquina ocupada ou não gostou? Troque:</div>${it.op.map((o,x)=>`<button class="op ${o===it.ex?'on':''}" data-tr="${it.slot}|${o}"><i>${x?'Substituto':'Principal'}</i>${N(o)}</button>`).join('')}</div>`;
    if(sobe(it))h+=`<div class="aviso sobe">Na última vez você bateu ${it.b} em todas as séries. <b>Suba a carga hoje</b> e mire ${it.a}.</div>`;
    else if(u)h+=`<div class="ult">Última vez (${br(u.d)}): ${u.sets.map(s=>(s.kg?s.kg+' kg × ':'')+(s.reps||'–')).join(' · ')}</div>`;
    a.forEach((s,j)=>{h+=`<div class="serie"><b>${j+1}</b>`;
@@ -247,21 +267,21 @@ function telaHoje(){
  h+=`<button class="fim" id="fim" ${fe?'':'disabled'}>${feitaHoje()?'Atualizar treino de hoje':'Concluir treino'} · ${fe} de ${tot} séries</button>`;
  h+=`<div class="rodape">Dor no músculo no dia seguinte é normal. Dor na articulação durante o movimento: baixe a carga ou pule o exercício.</div>`;
  return h}
-function telaPlano(){let h='<h2>Os 60 dias</h2>';
+function telaPlano(){let h=`<h2>Os 60 dias</h2><div class="aviso">Mostrando os exercícios pra <b>${LOCAIS[S.local]}</b>. Troque o local na aba Hoje.</div>`;
  FASES.forEach(f=>{h+=`<div class="card fase ${f===F?'agora':''}"><span class="tag">${f.rot}${f===F?' · você está aqui':''}</span><h3>${f.nome} · ${br(f.ini)} a ${br(f.fim)}</h3><p>${f.regra}</p><p><b>Esforço:</b> pare com ${f.sobra} repetições sobrando.</p><p><b>Cardio:</b> ${f.cardio} ${f.extra}</p>`;
-  ['A','B','C'].forEach(t=>{h+=`<h4>Treino ${t} · ${NOMES[t]}</h4><ol>${f[t].map(it=>`<li>${EX[it.ex].n} · ${it.s} × ${alvo(it)}${ALT[it.ex]?`<small class="ou">ou ${ALT[it.ex].map(o=>EX[o].n.toLowerCase()).join(' · ')}</small>`:''}</li>`).join('')}</ol>`});h+='</div>'});
+  ['A','B','C'].forEach(t=>{h+=`<h4>Treino ${t} · ${NOMES[t]}</h4><ol>${lista(f,t).map(it=>`<li>${N(it.ex)} · ${it.s} × ${alvo(it)}${it.op.length>1?`<small class="ou">ou ${it.op.slice(1).map(o=>N(o).toLowerCase()).join(' · ')}</small>`:''}</li>`).join('')}</ol>`});h+='</div>'});
  h+=`<div class="card fase"><h3>Como usar na semana</h3><p>Três treinos por semana, em dias alternados (segunda, quarta e sexta, por exemplo), na ordem A, B, C. A página já abre no treino da vez. Todo treino termina com cardio.</p><p>Perdeu um dia: faça no dia seguinte e siga. Não precisa compensar com treino dobrado.</p></div>`;
  return h}
 function telaEvo(){let h='<h2>Treinos feitos</h2><div class="card"><div class="grade">';
  for(let i=0;i<TOTAL;i++)h+=`<i class="${i<S.sessoes.length?'ok':''}"></i>`;h+='</div></div>';
  if(!S.sessoes.length)return h+'<div class="card vazio">Conclua o primeiro treino e as cargas aparecem aqui.</div>';
- h+='<h2>Cargas</h2><div class="card">';let n=0;
- Object.keys(EX).forEach(k=>{const reg=S.sessoes.map(s=>s.itens[k]).filter(x=>x&&x.some(y=>+y.kg>0));if(!reg.length)return;n++;
+ h+=`<h2>Cargas · ${LOCAIS[S.local]}</h2><div class="card">`;let n=0;
+ Object.keys(EX).forEach(k=>{const reg=S.sessoes.filter(s=>(s.local||'c')===S.local).map(s=>s.itens[k]).filter(x=>x&&x.some(y=>+y.kg>0));if(!reg.length)return;n++;
   const mx=a=>Math.max(...a.map(y=>+y.kg||0)),p=mx(reg[0]),u=mx(reg[reg.length-1]);
-  h+=`<div class="lin"><span>${EX[k].n}</span><span>${p===u?u+' kg':p+' → <b>'+u+' kg</b>'}</span></div>`});
- if(!n)h+='<div class="vazio">Anote os quilos nas séries pra acompanhar a evolução.</div>';
+  h+=`<div class="lin"><span>${N(k)}</span><span>${p===u?u+' kg':p+' → <b>'+u+' kg</b>'}</span></div>`});
+ if(!n)h+='<div class="vazio">Sem cargas anotadas neste local ainda. As máquinas mudam de um lugar pro outro, então cada local tem a sua lista.</div>';
  h+='</div><h2>Histórico</h2><div class="card">';
- S.sessoes.slice().reverse().forEach(s=>{const q=Object.values(s.itens).reduce((a,x)=>a+x.length,0);h+=`<div class="lin"><span>${br(s.data)} · Treino ${s.treino}</span><span>${q} séries</span></div>`});
+ S.sessoes.slice().reverse().forEach(s=>{const q=Object.values(s.itens).reduce((a,x)=>a+x.length,0);h+=`<div class="lin"><span>${br(s.data)} · Treino ${s.treino} · ${LOCAIS[s.local||'c']}</span><span>${q} séries</span></div>`});
  return h+'</div>'}
 function desenha(){cabecalho();$('#tela').innerHTML=vista==='hoje'?telaHoje():vista==='plano'?telaPlano():telaEvo();
  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===vista))}
@@ -277,21 +297,22 @@ $('#rmais').onclick=()=>{fimT=Math.max(fimT,Date.now())+15000;$('#relogio').clas
 $('#rpula').onclick=()=>{clearInterval(tick);aoFim=null;$('#relogio').className=''};
 function marca(ex,j,desc,padrao){const s=S.atual.sets[ex][j];s.ok=!s.ok;if(s.ok&&!s.reps)s.reps=String(padrao);salva();
  const todas=S.atual.sets[ex].every(x=>x.ok);
- if(s.ok){if(todas){const L=lista(),i=L.findIndex(x=>x.ex===ex),prox=L.slice(i+1).find(x=>!sets(x).every(y=>y.ok));aberto=prox?prox.ex:null;relogio(+desc,prox?'Descanso · próximo: '+EX[prox.ex].n:'Descanso · falta o cardio')}
+ if(s.ok){if(todas){const L=lista(),i=L.findIndex(x=>x.ex===ex),prox=L.slice(i+1).find(x=>!sets(x).every(y=>y.ok));aberto=prox?prox.ex:null;relogio(+desc,prox?'Descanso · próximo: '+N(prox.ex):'Descanso · falta o cardio')}
   else relogio(+desc,'Descanso · depois, série '+(S.atual.sets[ex].filter(x=>x.ok).length+1))}
  desenha();if(s.ok&&todas&&aberto){const c=document.getElementById('c-'+aberto);c&&c.scrollIntoView({behavior:'smooth',block:'start'})}}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.v){vista=d.v;desenha();scrollTo(0,0)}
  else if(d.t){S.atual.treino=d.t;aberto=null;salva();desenha()}
- else if(d.tr){const[sl,o]=d.tr.split('|');S.pref[sl]=o;aberto=o;salva();desenha()}
+ else if(d.lc){S.local=d.lc;aberto=null;tocando=null;salva();desenha()}
+ else if(d.tr){const[sl,o]=d.tr.split('|');S.pref[S.local+':'+sl]=o;aberto=o;salva();desenha()}
  else if(d.pl){if(!/^http/.test(location.protocol)){window.open('https://www.youtube.com/watch?v='+VID[d.pl],'_blank');return}tocando=d.pl;desenha()}
  else if(d.ab){aberto=aberto===d.ab?null:d.ab;tocando=null;desenha()}
  else if(d.f){S.atual[d.f]=!S.atual[d.f];salva();desenha()}
  else if(d.ok){const[ex,j,desc,p]=d.ok.split('|');marca(ex,+j,desc,p)}
  else if(d.cd){relogio(+d.cd*60,'Cardio · ritmo de conversa',()=>{S.atual.cardio=true;salva();$('#relogio').className='';desenha()})}
- else if(d.tm){const[ex,j,seg,desc]=d.tm.split('|');bip();relogio(+seg,'Segura firme: '+EX[ex].n,()=>{S.atual.sets[ex][+j].reps=seg;marca(ex,+j,desc,seg)})}
+ else if(d.tm){const[ex,j,seg,desc]=d.tm.split('|');bip();relogio(+seg,'Segura firme: '+N(ex),()=>{S.atual.sets[ex][+j].reps=seg;marca(ex,+j,desc,seg)})}
  else if(b.id==='fim'){const itens={};lista().forEach(it=>{const a=sets(it).filter(s=>s.ok).map(s=>({kg:s.kg,reps:s.reps}));if(a.length)itens[it.ex]=a});
-  S.sessoes=S.sessoes.filter(s=>s.data!==hoje);S.sessoes.push({data:hoje,treino:S.atual.treino,fase:F.n,itens});S.sessoes.sort((a,b)=>a.data<b.data?-1:1);salva();vista='evo';desenha();scrollTo(0,0)}});
+  S.sessoes=S.sessoes.filter(s=>s.data!==hoje);S.sessoes.push({data:hoje,treino:S.atual.treino,fase:F.n,local:S.local,itens});S.sessoes.sort((a,b)=>a.data<b.data?-1:1);salva();vista='evo';desenha();scrollTo(0,0)}});
 document.addEventListener('input',e=>{const k=e.target.dataset.in;if(!k)return;const[ex,j,c]=k.split('|');let v=e.target.value.replace(',','.').replace(/[^0-9.]/g,'');S.atual.sets[ex][+j][c]=v;
  if(c==='kg')S.atual.sets[ex].forEach((s,i)=>{if(i>+j&&!s.ok&&!s._m){s.kg=v;const o=document.querySelector(`[data-in="${ex}|${i}|kg"]`);if(o)o.value=v}});salva()});
 const p0=lista().find(it=>!sets(it).every(s=>s.ok));aberto=p0&&!feitaHoje()?p0.ex:null;
